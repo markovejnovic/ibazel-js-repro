@@ -1,0 +1,10 @@
+{
+  "name": "ibazel-repro",
+  "private": true,
+  "dependencies": {
+    "tsx": "^4.19.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": []
+  }
+}

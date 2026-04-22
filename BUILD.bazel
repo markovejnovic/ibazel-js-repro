@@ -1,0 +1,22 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//:tsx/package_json.bzl", tsx_bin = "bin")
+
+npm_link_all_packages(name = "node_modules")
+
+js_library(
+    name = "lib",
+    srcs = glob(["src/**/*.ts"]) + ["package.json"],
+    deps = [":node_modules/tsx"],
+)
+
+# ibazel CANNOT detect changes to src/main.ts with this target.
+# The bug: cquery returns @aspect_rules_js//... labels first,
+# and labelsToWatch() has a `break` that exits the loop after
+# the first @-label match, skipping all //: workspace sources.
+tsx_bin.tsx_binary(
+    name = "dev",
+    data = [":lib"],
+    args = ["src/main.ts"],
+    chdir = package_name(),
+)
